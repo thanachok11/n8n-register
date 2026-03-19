@@ -21,6 +21,7 @@
     
     <form id="registerForm">
       <!-- ข้อมูลส่วนตัว -->
+
       <div class="form-group">
         <label><span class="emoji">👤</span> ชื่อร้าน / ชื่อคุณ <span class="required">*</span></label>
         <input type="text" name="shopName" placeholder="เช่น ร้านหมูปิ้งป้าแดง" required>
@@ -77,6 +78,11 @@
           <option value="หน้าร้าน">หน้าร้าน</option>
           <option value="หลายช่องทาง">หลายช่องทาง</option>
         </select>
+      </div>
+
+      <div class="form-group">
+        <label><span class="emoji">📝</span> รายละเอียดสินค้า</label>
+        <textarea name="product_detail" placeholder="เช่น ขายเสื้อยืดวินเทจ ผู้ติดตาม 5k คน..." rows="3"></textarea>
       </div>
 
       <button type="submit">
