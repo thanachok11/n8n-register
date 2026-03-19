@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ลงทะเบียนร้านค้า</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- รวม LIFF SDK ไว้ที่นี่ -->
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>🏪 ลงทะเบียนร้านค้า</h1>
+    <p class="subtitle">กรอกข้อมูลเพื่อเริ่มใช้งาน AI ผู้ช่วยวิเคราะห์ธุรกิจ</p>
+    
+    <form id="registerForm">
+      <!-- ข้อมูลส่วนตัว -->
+      <div class="form-group">
+        <label><span class="emoji">👤</span> ชื่อร้าน / ชื่อคุณ <span class="required">*</span></label>
+        <input type="text" name="shopName" placeholder="เช่น ร้านหมูปิ้งป้าแดง" required>
+      </div>
+
+      <div class="form-group">
+        <label><span class="emoji">💬</span> เรียกคุณว่าอะไรดี? <span class="required">*</span></label>
+        <input type="text" name="nickname" placeholder="เช่น พี่แดง, คุณสมชาย" required>
+      </div>
+
+      <!-- ที่อยู่ -->
+      <div class="form-group">
+        <label><span class="emoji">📍</span> จังหวัด <span class="required">*</span></label>
+        <select name="province" id="province" required>
+          <option value="">-- เลือกจังหวัด --</option>
+          <option value="กรุงเทพมหานคร">กรุงเทพมหานคร</option>
+          <option value="เชียงใหม่">เชียงใหม่</option>
+          <option value="ภูเก็ต">ภูเก็ต</option>
+          <option value="ชลบุรี">ชลบุรี</option>
+          <!-- สามารถเพิ่มจังหวัดอื่น ๆ ได้ที่นี่ -->
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label><span class="emoji">📍</span> อำเภอ/เขต <span class="required">*</span></label>
+        <input type="text" name="district" placeholder="เช่น เมือง หรือ บางกะปิ" required>
+      </div>
+
+      <div class="form-group">
+        <label><span class="emoji">📍</span> ตำบล/แขวง</label>
+        <input type="text" name="subdistrict" placeholder="เช่น ในเมือง หรือ หัวหมาก">
+      </div>
+
+      <!-- ประเภทธุรกิจ -->
+      <div class="form-group">
+        <label><span class="emoji">🏪</span> ประเภทธุรกิจ <span class="required">*</span></label>
+        <select name="businessType" required>
+          <option value="">-- เลือกประเภท --</option>
+          <option value="อาหาร">อาหาร/เครื่องดื่ม</option>
+          <option value="ผัก-ผลไม้">ผัก/ผลไม้</option>
+          <option value="เสื้อผ้า">เสื้อผ้า/แฟชั่น</option>
+          <option value="ของใช้">ของใช้ในบ้าน</option>
+          <option value="อื่นๆ">อื่น ๆ</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label><span class="emoji">📦</span> ช่องทางขาย <span class="required">*</span></label>
+        <select name="channel" required>
+          <option value="">-- เลือกช่องทาง --</option>
+          <option value="ตลาดนัด">ตลาดนัด</option>
+          <option value="ตลาดสด">ตลาดสด</option>
+          <option value="ออนไลน์">ออนไลน์</option>
+          <option value="หน้าร้าน">หน้าร้าน</option>
+          <option value="หลายช่องทาง">หลายช่องทาง</option>
+        </select>
+      </div>
+
+      <button type="submit">
+        <span class="emoji">✅</span> เริ่มใช้งาน
+      </button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
