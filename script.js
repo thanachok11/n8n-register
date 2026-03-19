@@ -3,19 +3,45 @@ const N8N_WEBHOOK_URL = 'https://b79a-61-91-188-30.ngrok-free.app/webhook-test/5
 const LIFF_ID = '2009532833-8xwy7yH1'; // เปลี่ยนเป็น LIFF ID ของคุณ
 
 let userId = 'unknown'; // เปลี่ยนจาก 'ไม่พบรหัสผู้ใช้' เป็น 'unknown' เผื่อสำหรับรันบนเว็บปกติ (Vercel)
+let lineProfileData = null; // ตัวแปรเก็บข้อมูล Profile จาก LINE
 
 // กำหนดให้เริ่มต้น LIFF เมื่อโหลดหน้าเว็บเสร็จ
 document.addEventListener('DOMContentLoaded', async () => {
   // เช็คก่อนว่าใส่ LIFF ID หรือยัง เพื่อไม่ให้ error เวลา build และเปิดบน Vercel
-  if (typeof liff !== 'undefined' && LIFF_ID !== '2009532833-8xwy7yH1') {
+  if (typeof liff !== 'undefined' && LIFF_ID) {
     try {
       await liff.init({ liffId: LIFF_ID });
       if (liff.isLoggedIn()) {
         const profile = await liff.getProfile();
         userId = profile.userId;
+        lineProfileData = profile; // เก็บข้อมูลเช่น displayName, pictureUrl, statusMessage
+
+        // 1. นำข้อมูลโปรไฟล์ไปแสดงบนหน้าเว็บ (เพิ่มความน่าเชื่อถือ)
+        const profileDisplay = document.getElementById('lineProfileDisplay');
+        const profileImage = document.getElementById('profileImage');
+        const profileName = document.getElementById('profileName');
+        
+        if (profileDisplay) {
+          // ใช้รูป Default หากผู้ใช้ไม่มีรูปโปรไฟล์
+          profileImage.src = profile.pictureUrl || 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png';
+          profileName.textContent = 'เข้าสู่ระบบในชื่อ: ' + profile.displayName;
+          profileDisplay.style.display = 'block';
+        }
+
+        // 2. นำชื่อจาก LINE ไปใส่ในช่องฟอร์ม "ชื่อร้าน" และ "ชื่อเล่น" อัตโนมัติ
+        const shopNameInput = document.querySelector('input[name="shopName"]');
+        if (shopNameInput && !shopNameInput.value) {
+          shopNameInput.value = profile.displayName;
+        }
+
+        const nicknameInput = document.querySelector('input[name="nickname"]');
+        if (nicknameInput && !nicknameInput.value) {
+          nicknameInput.value = profile.displayName;
+        }
       } else {
-        // ถ้าไม่ได้เปิดผ่าน LINE
-        console.warn("LIFF is not logged in");
+        // บังคับให้ผู้ใช้งาน Log in ด้วย LINE ทันทีถ้ายังไม่ได้ Log in
+        console.log('Redirecting to LINE Login...');
+        liff.login();
       }
     } catch (error) {
       console.error('LIFF initialization failed', error);
@@ -42,6 +68,7 @@ document.getElementById('registerForm').addEventListener('submit', async (e) => 
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         userId: userId,
+        lineProfile: lineProfileData, // แนบข้อมูลโปรไฟล์จาก LINE ไปด้วย
         ...data,
         registeredAt: new Date().toISOString()
       })
