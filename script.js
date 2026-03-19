@@ -1,13 +1,13 @@
 // ตั้งค่า n8n Webhook URL และ LIFF ID ที่นี่
 const N8N_WEBHOOK_URL = 'https://b79a-61-91-188-30.ngrok-free.app/webhook-test/542e8b97-accb-4248-a2b0-23f602e08139'; // เปลี่ยนเป็น URL ของ n8n webhook ของคุณ
-const LIFF_ID = 'YOUR_LIFF_ID'; // เปลี่ยนเป็น LIFF ID ของคุณ
+const LIFF_ID = '2009532833-8xwy7yH1'; // เปลี่ยนเป็น LIFF ID ของคุณ
 
 let userId = 'unknown'; // เปลี่ยนจาก 'ไม่พบรหัสผู้ใช้' เป็น 'unknown' เผื่อสำหรับรันบนเว็บปกติ (Vercel)
 
 // กำหนดให้เริ่มต้น LIFF เมื่อโหลดหน้าเว็บเสร็จ
 document.addEventListener('DOMContentLoaded', async () => {
   // เช็คก่อนว่าใส่ LIFF ID หรือยัง เพื่อไม่ให้ error เวลา build และเปิดบน Vercel
-  if (typeof liff !== 'undefined' && LIFF_ID !== 'YOUR_LIFF_ID') {
+  if (typeof liff !== 'undefined' && LIFF_ID !== '2009532833-8xwy7yH1') {
     try {
       await liff.init({ liffId: LIFF_ID });
       if (liff.isLoggedIn()) {
